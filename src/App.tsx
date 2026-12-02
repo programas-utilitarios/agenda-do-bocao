@@ -117,13 +117,8 @@ export default function App() {
     setSelected(saved.date)
     setView('agenda')
     const where = saved.date === today ? 'hoje' : `${weekdayName(saved.date)}, ${formatDDMM(saved.date)}`
-    notify(
-      conflicts.length
-        ? `Salvo para ${where} às ${saved.startTime} — atenção ao horário de ${conflicts[0].clientName}.`
-        : isNew
-          ? `Agendado: ${saved.clientName}, ${where} às ${saved.startTime}.`
-          : 'Alterações salvas.',
-    )
+    const base = isNew ? `Agendado: ${saved.clientName}, ${where} às ${saved.startTime}.` : 'Alterações salvas.'
+    notify(conflicts.length ? `${base} Atenção: o horário encosta em ${conflicts[0].clientName}.` : base)
   }
 
   function setStatus(a: Appointment, status: Status, withUndo = false) {
@@ -171,10 +166,16 @@ export default function App() {
       }
       const r = mergeAppointments(appointments, incoming)
       setAppointments(r.list)
-      const parts = [plural(r.added, 'novo', 'novos'), plural(r.updated, 'atualizado', 'atualizados')]
+      const parts: string[] = []
+      if (r.added) parts.push(plural(r.added, 'agendamento novo', 'agendamentos novos'))
+      if (r.updated) parts.push(plural(r.updated, 'atualizado', 'atualizados'))
       if (r.unchanged) parts.push(plural(r.unchanged, 'já estava aqui', 'já estavam aqui'))
-      if (invalid) parts.push(plural(invalid, 'com problema ignorado', 'com problema ignorados'))
-      notify(`Importado: ${parts.join(', ')}.`)
+      if (invalid) parts.push(plural(invalid, 'com problema foi ignorado', 'com problema foram ignorados'))
+      notify(
+        r.added || r.updated
+          ? `Importado: ${parts.join(', ')}.`
+          : `Nada novo para importar: ${parts.join(', ')}.`,
+      )
     } catch (err) {
       notify(err instanceof Error ? err.message : 'Não consegui ler esse arquivo.')
     }
@@ -197,9 +198,15 @@ export default function App() {
   // ---------- telas ----------
 
   const isToday = selected === today
-  const dayTitle = friendlyDay(selected, today)
-  const daySub = `${weekdayName(selected)}, ${Number(selected.slice(8))} de ${monthName(Number(selected.slice(5, 7)))}`
-  const activeCount = entries.filter((e) => e.appt.status !== 'cancelado' && !e.continued).length
+  const dayLabel = friendlyDay(selected, today) // "Hoje", "Amanhã", "Ontem" ou "sábado, 05/12"
+  const relative = ['Hoje', 'Amanhã', 'Ontem'].includes(dayLabel)
+  const wd = weekdayName(selected)
+  // título curto para caber ao lado do botão "Ir para hoje"
+  const dayTitle = relative ? dayLabel : wd.charAt(0).toUpperCase() + wd.slice(1)
+  const dayMonth = `${Number(selected.slice(8))} de ${monthName(Number(selected.slice(5, 7)))}`
+  const yearSuffix = selected.slice(0, 4) === today.slice(0, 4) ? '' : ` de ${selected.slice(0, 4)}`
+  const daySub = (relative ? `${wd}, ${dayMonth}` : dayMonth) + yearSuffix
+  const activeCount = entries.filter((e) => e.appt.status !== 'cancelado').length
 
   return (
     <div className="app">
@@ -214,7 +221,7 @@ export default function App() {
           <div className="top__day">
             <div>
               <h1 className="top__title">{dayTitle}</h1>
-              <p className="top__sub">{isToday ? daySub : `${selected.slice(0, 4) === today.slice(0, 4) ? daySub : `${daySub} de ${selected.slice(0, 4)}`}`}</p>
+              <p className="top__sub">{daySub}</p>
             </div>
             {!isToday && (
               <button type="button" className="btn btn--soft btn--small" onClick={() => setSelected(today)}>
@@ -229,18 +236,18 @@ export default function App() {
         {view === 'agenda' && (
           <>
             <WeekStrip selected={selected} today={today} appointments={appointments} onSelect={setSelected} />
-            <section className="day-list" aria-label={`Agendamentos de ${dayTitle.toLowerCase()}`}>
+            <section className="day-list" aria-label={`Agendamentos de ${dayLabel.toLowerCase()}`}>
               {entries.length === 0 ? (
                 <EmptyState
                   isToday={isToday}
-                  dayLabel={dayTitle.toLowerCase()}
+                  dayLabel={dayLabel.toLowerCase()}
                   onCreate={() => openNew()}
                   onLoadExamples={appointments.length === 0 ? loadExamples : undefined}
                 />
               ) : (
                 <>
                   <p className="count">
-                    {activeCount === 0 ? 'Nenhum ativo' : plural(activeCount, 'agendamento', 'agendamentos')}
+                    {activeCount === 0 ? 'Tudo cancelado neste dia' : plural(activeCount, 'agendamento', 'agendamentos')}
                   </p>
                   <ul className="list" key={selected}>
                     {entries.map((e, i) => (
