@@ -1,9 +1,9 @@
+import type { CSSProperties } from 'react'
 import type { Appointment } from '../lib/types'
 import { ART_LABEL } from '../lib/types'
 import { getColor } from '../lib/palette'
 import { endInfo } from '../lib/schedule'
 import { formatDuration } from '../lib/dates'
-import { Balloon } from './Balloon'
 import { StatusPill } from './StatusPill'
 import { IconCheck, IconPin } from './Icons'
 
@@ -27,17 +27,15 @@ export function AppointmentCard({ appt, continued, isNext, dateLabel, index = 0,
   return (
     <li
       className={`card${isNext ? ' card--next' : ''}${done ? ' card--done' : ''}${cancelled ? ' card--cancelled' : ''}`}
-      style={{ '--c': color.hex, '--c-dark': color.dark, '--i': index } as React.CSSProperties}
+      style={{ '--c': color.hex, '--i': index } as CSSProperties}
     >
-      {isNext && <span className="card__flag">Próximo</span>}
       <button type="button" className="card__main" onClick={() => onOpen(appt)}>
-        <span className="card__balloon">
-          <Balloon color={appt.balloonColor} size={30} string={2} />
-        </span>
+        <span className="card__bar" aria-hidden="true" />
         <span className="card__time">
+          {isNext && <span className="card__tag">Próximo</span>}
           {dateLabel && <span className="card__date">{dateLabel}</span>}
           <span className="card__start">{continued ? 'até' : appt.startTime}</span>
-          <span className="sr-only">{continued ? '' : ` até `}</span>
+          <span className="sr-only">{continued ? '' : ' até '}</span>
           <span className="card__end">
             {continued ? (
               <strong>{end.time}</strong>
@@ -63,7 +61,7 @@ export function AppointmentCard({ appt, continued, isNext, dateLabel, index = 0,
           )}
           {appt.location && (
             <span className="card__loc">
-              <IconPin size={14} />
+              <IconPin size={13} />
               <span>{appt.location}</span>
             </span>
           )}
@@ -79,7 +77,7 @@ export function AppointmentCard({ appt, continued, isNext, dateLabel, index = 0,
           title={done ? 'Desmarcar concluído' : 'Marcar como concluído'}
           onClick={() => onToggleDone(appt)}
         >
-          <IconCheck size={22} />
+          <IconCheck size={18} />
         </button>
       )}
     </li>

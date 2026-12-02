@@ -9,7 +9,6 @@ import { mergeAppointments } from './lib/merge'
 import { parseBackupJSON, toBackupJSON } from './lib/backup'
 import { parseICS, toICS } from './lib/ics'
 import { SEED_PREFIX, buildSeed } from './lib/seed'
-import { Balloon } from './components/Balloon'
 import { WeekStrip } from './components/WeekStrip'
 import { MonthView } from './components/MonthView'
 import { AppointmentCard } from './components/AppointmentCard'
@@ -20,7 +19,7 @@ import { SearchView } from './components/SearchView'
 import { SettingsView } from './components/SettingsView'
 import { Sheet } from './components/Sheet'
 import { Toast, type ToastData } from './components/Toast'
-import { IconBox, IconCalendar, IconEdit, IconSearch, IconToday, IconTrash } from './components/Icons'
+import { IconBox, IconCalendar, IconEdit, IconPlus, IconSearch, IconToday, IconTrash } from './components/Icons'
 
 type View = 'agenda' | 'mes' | 'busca' | 'backup'
 
@@ -214,7 +213,7 @@ export default function App() {
 
       <header className="top">
         <div className="brand">
-          <Balloon color="rosa" size={18} string={1} />
+          <span className="brand__mark" aria-hidden="true" />
           <span>Agenda do Bocão</span>
         </div>
         {view === 'agenda' && (
@@ -303,13 +302,7 @@ export default function App() {
           <span>Mês</span>
         </button>
         <button type="button" className="fab" onClick={() => openNew()} aria-label="Novo agendamento">
-          <svg viewBox="0 0 64 80" aria-hidden="true" className="fab__svg">
-            <path className="fab__string" d="M32 66c-5 4 5 7 0 12" />
-            <path className="fab__body" d="M32 3C15 3 5 15.5 5 31c0 17 14 31 27 35 13-4 27-18 27-35C59 15.5 49 3 32 3z" />
-            <path className="fab__knot" d="M28 65.5h8l-2 4.5h-4z" />
-            <ellipse cx="20" cy="18" rx="5" ry="9" transform="rotate(28 20 18)" fill="#fff" opacity=".85" />
-            <path d="M32 22v20M22 32h20" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-          </svg>
+          <IconPlus size={26} strokeWidth={2.4} />
         </button>
         <button type="button" className="nav__btn" aria-current={view === 'busca' ? 'page' : undefined} onClick={() => setView('busca')}>
           <IconSearch />

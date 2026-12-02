@@ -1,7 +1,7 @@
 import type { Appointment } from '../lib/types'
 import { addDays, formatDDMM, monthName, weekDates, weekdayName, weekdayShort } from '../lib/dates'
 import { entriesForDay } from '../lib/schedule'
-import { Balloon } from './Balloon'
+import { getColor } from '../lib/palette'
 import { IconLeft, IconRight } from './Icons'
 
 interface Props {
@@ -53,18 +53,10 @@ export function WeekStrip({ selected, today, appointments, onSelect }: Props) {
                 onClick={() => onSelect(d)}
               >
                 <span className="day__wd">{weekdayShort(d)}</span>
-                <span className="day__num">
-                  {isToday && (
-                    <svg className="day__today" viewBox="0 0 40 46" aria-hidden="true">
-                      <path d="M20 2C9.5 2 3 10 3 20c0 11 9 20 17 22.5C28 40 37 31 37 20 37 10 30.5 2 20 2z" />
-                      <path d="M17.2 42.2h5.6l-1.4 3.2h-2.8z" />
-                    </svg>
-                  )}
-                  <span>{Number(d.slice(8))}</span>
-                </span>
-                <span className="day__balloons" aria-hidden="true">
+                <span className="day__num">{Number(d.slice(8))}</span>
+                <span className="day__dots" aria-hidden="true">
                   {active.slice(0, MAX_BALLOONS).map((a) => (
-                    <Balloon key={a.id} color={a.balloonColor} size={11} string={1} />
+                    <i key={a.id} style={{ background: getColor(a.balloonColor).hex }} />
                   ))}
                   {extra > 0 && <span className="day__more">+{extra}</span>}
                 </span>

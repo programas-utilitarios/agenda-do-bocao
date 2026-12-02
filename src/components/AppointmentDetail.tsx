@@ -22,7 +22,7 @@ export function AppointmentDetail({ appt, today, onStatus }: Props) {
   return (
     <div className="detail" style={{ '--c': color.hex } as React.CSSProperties}>
       <div className="detail__hero">
-        <Balloon color={appt.balloonColor} size={56} string={2} className="detail__balloon" />
+        <Balloon color={appt.balloonColor} size={30} string={0} className="detail__balloon" />
         <div>
           <p className="detail__day">{friendlyDay(appt.date, today)}</p>
           <p className="detail__time">

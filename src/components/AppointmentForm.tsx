@@ -140,7 +140,7 @@ export function AppointmentForm({ initial, today, all, clientNames, onSave, form
 
       <fieldset className="field">
         <legend className="label">Duração</legend>
-        <div className="chips" role="radiogroup" aria-label="Duração">
+        <div className="chips chips--grid" role="radiogroup" aria-label="Duração">
           {QUICK_DURATIONS.map((m) => (
             <button
               key={m}
@@ -221,7 +221,7 @@ export function AppointmentForm({ initial, today, all, clientNames, onSave, form
               className={`swatch${d.balloonColor === c.id ? ' is-on' : ''}`}
               onClick={() => set('balloonColor', c.id)}
             >
-              <Balloon color={c.id} size={26} string={1} />
+              <Balloon color={c.id} size={22} string={0} />
             </button>
           ))}
         </div>

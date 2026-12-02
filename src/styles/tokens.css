@@ -1,65 +1,72 @@
 /*
  * Tokens de design da Agenda do Bocão — único lugar para cores, fontes,
  * raios, sombras e espaços. As cores dos balões ficam em src/lib/palette.ts.
+ *
+ * Direção: base neutra e sóbria (papel, grafite), uma cor de destaque
+ * (framboesa escuro) e as cores dos balões só como marcadores.
  */
 :root {
-  /* base neutra: a interface é a moldura */
-  --bg: #fffaf3;
-  --bg-deep: #fbf1e4;
+  /* base neutra */
+  --bg: #f7f5f2;
+  --bg-deep: #efebe6;
   --surface: #ffffff;
-  --ink: #2d2d3a;
-  --ink-soft: #62626f; /* 5,6:1 sobre o creme */
-  --ink-faint: #8c8c99;
-  --line: #efe4d6;
+  --ink: #1d1c24;
+  --ink-soft: #5c5a66; /* 6,3:1 sobre --bg */
+  --ink-faint: #8d8a95;
+  --line: #e6e1da;
+  --line-strong: #d6d0c7;
 
-  /* destaque único para ações principais (6,0:1 com branco) */
-  --accent: #c2185b;
-  --accent-strong: #a3134c;
+  /* destaque único para ações principais (7,4:1 com branco) */
+  --accent: #a11d55;
+  --accent-strong: #841645;
   --accent-ink: #ffffff;
-  --accent-soft: #fde7f0;
+  --accent-soft: #f7e9ef;
 
   /* estados */
-  --ok: #1e7a3c;
-  --ok-soft: #e3f5e8;
-  --warn-ink: #7a4d00;
-  --warn-soft: #fff3d1;
-  --warn-line: #f3d27a;
-  --muted-soft: #f1ede8;
+  --ok: #1f6f43;
+  --ok-soft: #e6f2ea;
+  --warn-ink: #7a4b00;
+  --warn-soft: #fdf3dc;
+  --warn-line: #ecd29a;
+  --done: #5a4a8a;
+  --done-soft: #eeebf6;
+  --muted-soft: #efece8;
   --danger: #b3261e;
-  --danger-soft: #fdeceb;
+  --danger-soft: #fbeceb;
 
   /* tipografia */
-  --font-title: 'Baloo 2', 'Nunito', system-ui, sans-serif;
-  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fs-xs: 0.8125rem;
-  --fs-sm: 0.9375rem;
-  --fs-md: 1.0625rem;
-  --fs-lg: 1.375rem;
-  --fs-xl: 1.75rem;
-  --fs-time: 1.5rem;
+  --font-title: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.875rem;
+  --fs-time: 1.1875rem;
 
   /* formas */
-  --r-sm: 12px;
-  --r-md: 18px;
-  --r-lg: 26px;
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
   --r-pill: 999px;
 
-  /* sombras suaves e quentes */
-  --shadow-sm: 0 1px 2px rgb(80 50 20 / 0.06), 0 2px 6px rgb(80 50 20 / 0.05);
-  --shadow-md: 0 2px 4px rgb(80 50 20 / 0.06), 0 8px 24px rgb(80 50 20 / 0.08);
-  --shadow-lg: 0 10px 40px rgb(80 50 20 / 0.18);
+  /* sombras discretas */
+  --shadow-sm: 0 1px 2px rgb(29 28 36 / 0.05);
+  --shadow-md: 0 1px 2px rgb(29 28 36 / 0.04), 0 6px 18px rgb(29 28 36 / 0.06);
+  --shadow-lg: 0 8px 32px rgb(29 28 36 / 0.14);
 
   /* espaços e alvos de toque */
   --tap: 48px;
   --gap: 12px;
-  --pad: 16px;
+  --pad: 18px;
   --col: 560px;
   --col-wide: 760px;
-  --nav-h: 68px;
+  --nav-h: 64px;
 
   /* movimento */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --dur: 220ms;
+  --dur: 180ms;
 
-  --focus: 0 0 0 3px var(--bg), 0 0 0 6px var(--accent);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 }

@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { Balloon } from './Balloon'
 import { IconCalendar, IconDownload, IconSparkle, IconUpload } from './Icons'
 
 interface Props {
@@ -22,7 +21,6 @@ export function SettingsView(p: Props) {
       <h1 className="page-title">Backup</h1>
 
       <div className="panel panel--soft">
-        <Balloon color="dourado" size={34} string={1} />
         <p>
           Seus <strong>{p.count === 1 ? '1 agendamento fica' : `${p.count} agendamentos ficam`}</strong> guardados só neste aparelho.
           Salve um backup de vez em quando (e antes de trocar de celular).
@@ -89,7 +87,7 @@ export function SettingsView(p: Props) {
             Carregar exemplos
           </button>
         )}
-        <p className="hint">Agendamentos de mentirinha para ver a agenda cheia. Dá para remover depois.</p>
+        <p className="hint">Agendamentos fictícios para ver a agenda cheia. Dá para remover depois.</p>
       </div>
 
       <h2 className="section-title">Instalar no celular</h2>
