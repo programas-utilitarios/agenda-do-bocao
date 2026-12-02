@@ -6,6 +6,7 @@ import { registerSW } from 'virtual:pwa-register'
 import '@fontsource-variable/inter/wght.css'
 import '@fontsource/fraunces/latin-500.css'
 import '@fontsource/fraunces/latin-600.css'
+import '@fontsource/fraunces/latin-600-italic.css'
 
 import './styles/tokens.css'
 import './styles/app.css'

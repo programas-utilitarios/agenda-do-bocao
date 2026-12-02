@@ -9,6 +9,7 @@ import { mergeAppointments } from './lib/merge'
 import { parseBackupJSON, toBackupJSON } from './lib/backup'
 import { parseICS, toICS } from './lib/ics'
 import { SEED_PREFIX, buildSeed } from './lib/seed'
+import { saveFile } from './lib/saveFile'
 import { WeekStrip } from './components/WeekStrip'
 import { MonthView } from './components/MonthView'
 import { AppointmentCard } from './components/AppointmentCard'
@@ -22,17 +23,6 @@ import { Toast, type ToastData } from './components/Toast'
 import { IconBox, IconCalendar, IconEdit, IconPlus, IconSearch, IconToday, IconTrash } from './components/Icons'
 
 type View = 'agenda' | 'mes' | 'busca' | 'backup'
-
-function download(name: string, text: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = name
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 2000)
-}
 
 function plural(n: number, one: string, many: string) {
   return `${n} ${n === 1 ? one : many}`
@@ -180,6 +170,20 @@ export default function App() {
     }
   }
 
+  async function exportFile(name: string, text: string, type: string, what: string) {
+    if (appointments.length === 0) {
+      notify('Ainda não há agendamentos para salvar.')
+      return
+    }
+    try {
+      const r = await saveFile(name, text, type)
+      if (r === 'shared') notify(`${what} pronto: escolha onde guardar (Arquivos, Drive, WhatsApp…).`)
+      else if (r === 'downloaded') notify(`${what} salvo: ${name} (pasta de downloads).`)
+    } catch {
+      notify('Não consegui salvar o arquivo. Tente de novo.')
+    }
+  }
+
   function loadExamples() {
     const r = mergeAppointments(appointments, buildSeed(today))
     setAppointments(r.list)
@@ -212,16 +216,17 @@ export default function App() {
       <a href="#conteudo" className="skip">Pular para a agenda</a>
 
       <header className="top">
-        <div className="brand">
-          <img
-            className="brand__logo"
-            src={`${import.meta.env.BASE_URL}logo-bocao.png`}
-            alt="Bocão — Artes com Balões"
-            width="150"
-            height="150"
-          />
-          <span className="brand__name">Agenda</span>
-        </div>
+        <p className="brand">
+          <span className="brand__word">
+            Bocão
+            <svg className="brand__balloon" viewBox="0 0 20 30" aria-hidden="true">
+              <path d="M10 1C4.8 1 1.5 5 1.5 10c0 5.6 4.6 10.2 8.5 11.3 3.9-1.1 8.5-5.7 8.5-11.3C18.5 5 15.2 1 10 1z" />
+              <path d="M8.6 21.2h2.8l-.7 1.6H9.3z" />
+              <path className="brand__string" d="M10 22.8c-2 2 2 3.4 0 5.4" />
+            </svg>
+          </span>
+          <span className="brand__tag">Artes com Balões</span>
+        </p>
         {view === 'agenda' && (
           <div className="top__day">
             <div>
@@ -282,15 +287,11 @@ export default function App() {
           <SettingsView
             count={appointments.length}
             hasExamples={hasExamples}
-            onExportJSON={() => {
-              download(`agenda-bocao-backup-${today}.json`, toBackupJSON(appointments), 'application/json')
-              notify('Backup salvo na pasta de downloads.')
-            }}
+            onExportJSON={() =>
+              exportFile(`agenda-bocao-backup-${today}.json`, toBackupJSON(appointments), 'application/json', 'Backup')
+            }
             onImportJSON={(f) => importFile(f, 'json')}
-            onExportICS={() => {
-              download('agenda-bocao.ics', toICS(appointments), 'text/calendar')
-              notify('Arquivo .ics salvo.')
-            }}
+            onExportICS={() => exportFile(`agenda-bocao-${today}.ics`, toICS(appointments), 'text/calendar', 'Calendário')}
             onImportICS={(f) => importFile(f, 'ics')}
             onLoadExamples={loadExamples}
             onRemoveExamples={removeExamples}

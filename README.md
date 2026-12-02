@@ -18,7 +18,7 @@ npm test           # testes (horários, meia-noite, .ics, importação)
 npm run lint       # confere o código
 npm run build      # gera a versão final na pasta dist/
 npm run preview    # testa a versão final (com modo offline) em http://localhost:4173
-npm run icons      # regera os ícones a partir de public/logo-bocao.png
+npm run icons      # regera os ícones PNG a partir de public/balao.svg
 ```
 
 ## Endereço do app
@@ -80,5 +80,5 @@ src/
   styles/
     tokens.css    TODOS os tokens de design (cores, fontes, raios, sombras)
     app.css       estilos
-public/logo-bocao.png  logo do Bocão (topo do app e ícones)
+public/balao.svg  ícone original do app
 ```
