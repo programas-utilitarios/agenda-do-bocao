@@ -11,7 +11,21 @@ import './styles/tokens.css'
 import './styles/app.css'
 import App from './App'
 
-registerSW({ immediate: true })
+// Procura versão nova ao abrir, ao voltar para o app e a cada 30 min.
+// Quando acha, o service worker troca sozinho e a página recarrega.
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, reg) {
+    if (!reg) return
+    const check = () => {
+      if (navigator.onLine) reg.update().catch(() => {})
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') check()
+    })
+    setInterval(check, 30 * 60 * 1000)
+  },
+})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
