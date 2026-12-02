@@ -140,3 +140,10 @@ export function formatDuration(min: number): string {
   if (m === 0) return `${h} h`
   return `${h} h ${pad(m)}`
 }
+
+/** Horário sugerido: próximo bloco de 15 min a partir de agora (ou 09:00 em outros dias). */
+export function defaultStart(date: string, today: string, nowMin: number): string {
+  if (date !== today) return '09:00'
+  const next = Math.ceil((nowMin + 1) / 15) * 15
+  return next >= MIN_PER_DAY ? '23:45' : minToTime(next)
+}
