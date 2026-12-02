@@ -431,7 +431,10 @@ a {
   flex: none;
   display: flex;
   flex-direction: column;
-  width: 66px; /* fixo: nomes alinhados mesmo com a etiqueta "Próximo" */
+  width: 72px; /* fixo: nomes alinhados mesmo com a etiqueta "Próximo" */
+}
+.card__end {
+  white-space: nowrap;
 }
 .card__tag {
   font-size: 0.625rem;
