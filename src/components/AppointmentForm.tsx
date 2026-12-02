@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState, type FormEvent } from 'react'
-import type { Appointment, ArtType, Status } from '../lib/types'
-import { ART_LABEL, ART_TYPES, STATUSES, STATUS_LABEL } from '../lib/types'
+import type { Appointment, Status } from '../lib/types'
+import { STATUSES, STATUS_LABEL } from '../lib/types'
 import { PALETTE } from '../lib/palette'
 import { MIN_PER_DAY, formatDuration, friendlyDay, minToTime, timeToMin } from '../lib/dates'
 import { endInfo, findConflicts } from '../lib/schedule'
@@ -30,7 +30,7 @@ function slotsWith(value: string): string[] {
 export function AppointmentForm({ initial, today, all, clientNames, onSave, formId }: Props) {
   const [d, setD] = useState<Draft>(initial)
   const [more, setMore] = useState(
-    Boolean(initial.location || initial.phone || initial.artType || initial.notes),
+    Boolean(initial.location || initial.phone || initial.notes),
   )
   const [nameError, setNameError] = useState(false)
   const nameRef = useRef<HTMLInputElement>(null)
@@ -254,7 +254,7 @@ export function AppointmentForm({ initial, today, all, clientNames, onSave, form
         onClick={() => setMore((m) => !m)}
       >
         Mais detalhes
-        <span className="more-toggle__hint">local, telefone, tipo de arte, observações</span>
+        <span className="more-toggle__hint">local, telefone, observações</span>
         <IconChevronDown className="more-toggle__chev" />
       </button>
 
@@ -293,23 +293,6 @@ export function AppointmentForm({ initial, today, all, clientNames, onSave, form
             )}
           </div>
         </div>
-        <fieldset className="field">
-          <legend className="label">Tipo de arte</legend>
-          <div className="chips" role="radiogroup" aria-label="Tipo de arte">
-            {ART_TYPES.map((t: ArtType) => (
-              <button
-                key={t}
-                type="button"
-                role="radio"
-                aria-checked={d.artType === t}
-                className={`chip${d.artType === t ? ' is-on' : ''}`}
-                onClick={() => set('artType', d.artType === t ? undefined : t)}
-              >
-                {ART_LABEL[t]}
-              </button>
-            ))}
-          </div>
-        </fieldset>
         <div className="field">
           <label htmlFor={`${uid}-notes`} className="label">Observações</label>
           <textarea

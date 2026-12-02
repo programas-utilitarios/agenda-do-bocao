@@ -1,12 +1,12 @@
 import type { Appointment, Status } from '../lib/types'
-import { ART_LABEL, STATUSES, STATUS_LABEL } from '../lib/types'
+import { STATUSES, STATUS_LABEL } from '../lib/types'
 import { endInfo } from '../lib/schedule'
 import { formatDuration, friendlyDay } from '../lib/dates'
 import { getColor } from '../lib/palette'
 import { telLink, whatsappLink } from '../lib/phone'
 import { Balloon } from './Balloon'
 import { StatusIcon } from './StatusPill'
-import { IconNote, IconPhone, IconPin, IconSparkle, IconWhats } from './Icons'
+import { IconNote, IconPhone, IconPin, IconWhats } from './Icons'
 
 interface Props {
   appt: Appointment
@@ -54,12 +54,6 @@ export function AppointmentDetail({ appt, today, onStatus }: Props) {
       </fieldset>
 
       <ul className="facts">
-        {appt.artType && (
-          <li>
-            <IconSparkle />
-            <span>{ART_LABEL[appt.artType]}</span>
-          </li>
-        )}
         {appt.location && (
           <li>
             <IconPin />

@@ -1,5 +1,4 @@
 import type { Appointment, ArtType, Status } from './types'
-import { ART_LABEL } from './types'
 import { MIN_PER_DAY, TIME_ZONE, dayNumber, fromDayNumber, minToTime, nowInSaoPaulo, pad } from './dates'
 import { absRange } from './schedule'
 import { sanitizeAppointment } from './merge'
@@ -74,7 +73,7 @@ export function toICS(list: Appointment[]): string {
   ]
   for (const a of list) {
     const [s, e] = absRange(a)
-    const summary = a.artType ? `${a.clientName} — ${ART_LABEL[a.artType]}` : a.clientName
+    const summary = a.clientName
     const desc = [a.phone && `Telefone: ${a.phone}`, a.notes].filter(Boolean).join('\n')
     lines.push(
       'BEGIN:VEVENT',

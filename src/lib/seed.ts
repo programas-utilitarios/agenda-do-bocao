@@ -26,7 +26,7 @@ const ROWS: Row[] = [
 
 export function buildSeed(today: string): Appointment[] {
   const now = new Date().toISOString()
-  return ROWS.map(([off, time, dur, name, color, art, status, extra], i) => ({
+  return ROWS.map(([off, time, dur, name, color, , status, extra], i) => ({
     id: `${SEED_PREFIX}${i + 1}`,
     clientName: name,
     date: addDays(today, off),
@@ -34,7 +34,6 @@ export function buildSeed(today: string): Appointment[] {
     durationMin: dur,
     status: status ?? 'pendente',
     balloonColor: color,
-    artType: art,
     ...extra,
     createdAt: now,
     updatedAt: now,

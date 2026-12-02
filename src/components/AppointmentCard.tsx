@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import type { Appointment } from '../lib/types'
-import { ART_LABEL } from '../lib/types'
 import { getColor } from '../lib/palette'
 import { endInfo } from '../lib/schedule'
 import { formatDuration } from '../lib/dates'
@@ -54,11 +53,7 @@ export function AppointmentCard({ appt, continued, isNext, dateLabel, index = 0,
         </span>
         <span className="card__info">
           <span className="card__name">{appt.clientName}</span>
-          {(continued || appt.artType) && (
-            <span className="card__meta">
-              {continued ? `Começou ontem às ${appt.startTime}` : appt.artType && ART_LABEL[appt.artType]}
-            </span>
-          )}
+          {continued && <span className="card__meta">Começou ontem às {appt.startTime}</span>}
           {appt.location && (
             <span className="card__loc">
               <IconPin size={13} />
