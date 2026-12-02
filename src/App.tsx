@@ -215,18 +215,19 @@ export default function App() {
     <div className="app">
       <a href="#conteudo" className="skip">Pular para a agenda</a>
 
+      <div className="hero">
+        <img
+          className="hero__logo"
+          src={`${import.meta.env.BASE_URL}logo-bocao.webp`}
+          alt="Bocão — Artes com Balões"
+          width="900"
+          height="588"
+          decoding="async"
+          fetchPriority="high"
+        />
+      </div>
+
       <header className="top">
-        <p className="brand">
-          <span className="brand__word">
-            Bocão
-            <svg className="brand__balloon" viewBox="0 0 20 30" aria-hidden="true">
-              <path d="M10 1C4.8 1 1.5 5 1.5 10c0 5.6 4.6 10.2 8.5 11.3 3.9-1.1 8.5-5.7 8.5-11.3C18.5 5 15.2 1 10 1z" />
-              <path d="M8.6 21.2h2.8l-.7 1.6H9.3z" />
-              <path className="brand__string" d="M10 22.8c-2 2 2 3.4 0 5.4" />
-            </svg>
-          </span>
-          <span className="brand__tag">Artes com Balões</span>
-        </p>
         {view === 'agenda' && (
           <div className="top__day">
             <div>

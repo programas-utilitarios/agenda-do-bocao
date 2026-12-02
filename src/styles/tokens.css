@@ -2,59 +2,87 @@
  * Tokens de design da Agenda do Bocão — único lugar para cores, fontes,
  * raios, sombras e espaços. As cores dos balões ficam em src/lib/palette.ts.
  *
- * Direção: base neutra e sóbria (papel, grafite), uma cor de destaque
- * (framboesa escuro) e as cores dos balões só como marcadores.
+ * Direção: segue a logo "Bocão — Artes com Balões".
+ * Branco limpo, azul do "B" e do cachorrinho de balão para navegação/seleção,
+ * rosa-carmim do "Artes com Balões" para as ações principais e as cores
+ * das letras (azul, vermelho, amarelo, verde, roxo) como faixa decorativa.
  */
 :root {
-  /* base neutra */
-  --bg: #f7f5f2;
-  --bg-deep: #efebe6;
-  --surface: #ffffff;
-  --ink: #1d1c24;
-  --ink-soft: #5c5a66; /* 6,3:1 sobre --bg */
-  --ink-faint: #8d8a95;
-  --line: #e6e1da;
-  --line-strong: #d6d0c7;
+  /* cores da logo */
+  --logo-blue: #1e7be8;
+  --logo-red: #e53935;
+  --logo-yellow: #fbaa0a;
+  --logo-green: #3fa535;
+  --logo-purple: #7d39c4;
+  --logo-pink: #d6285a;
+  --rainbow: linear-gradient(
+    90deg,
+    var(--logo-blue) 0 20%,
+    var(--logo-red) 20% 40%,
+    var(--logo-yellow) 40% 60%,
+    var(--logo-green) 60% 80%,
+    var(--logo-purple) 80% 100%
+  );
 
-  /* destaque único para ações principais (7,4:1 com branco) */
-  --accent: #a11d55;
-  --accent-strong: #841645;
+  /* base */
+  --bg: #f3f6fb;
+  --bg-deep: #e9eef7;
+  --surface: #ffffff;
+  --ink: #1b2440; /* azul-marinho bem escuro */
+  --ink-soft: #545e78; /* 6,1:1 sobre --bg */
+  --ink-faint: #8a93a8;
+  --line: #e1e7f1;
+  --line-strong: #cfd8e6;
+
+  /* ação principal: rosa-carmim do "Artes com Balões" (5,1:1 com branco) */
+  --accent: #d6285a;
+  --accent-strong: #b51c4a;
+  --accent-light: #ec4f7c;
   --accent-ink: #ffffff;
-  --accent-soft: #f7e9ef;
+  --accent-soft: #fde8ef;
+
+  /* navegação e seleção: azul do "B" (5,3:1 com branco) */
+  --primary: #1565d8;
+  --primary-strong: #0b4db3;
+  --primary-light: #3b8cf0;
+  --primary-soft: #e6f0fe;
 
   /* estados */
-  --ok: #1f6f43;
-  --ok-soft: #e6f2ea;
+  --ok: #1f7a33;
+  --ok-soft: #e5f5e7;
   --warn-ink: #7a4b00;
-  --warn-soft: #fdf3dc;
-  --warn-line: #ecd29a;
-  --done: #5a4a8a;
-  --done-soft: #eeebf6;
-  --muted-soft: #efece8;
-  --danger: #b3261e;
-  --danger-soft: #fbeceb;
+  --warn-soft: #fff4d6;
+  --warn-line: #f6d27a;
+  --done: #6230a8;
+  --done-soft: #f0e8fb;
+  --muted-soft: #eef1f6;
+  --danger: #c62828;
+  --danger-soft: #fdecec;
 
-  /* tipografia */
-  --font-title: 'Fraunces', Georgia, 'Times New Roman', serif;
+  /* tipografia: Fredoka (arredondada como as letras da logo) + Inter (leitura) */
+  --font-title: 'Fredoka', 'Inter Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
-  --fs-lg: 1.25rem;
+  --fs-lg: 1.3125rem;
   --fs-xl: 1.875rem;
-  --fs-time: 1.1875rem;
+  --fs-time: 1.25rem;
 
-  /* formas */
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 18px;
+  /* formas arredondadas, como balões */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
   --r-pill: 999px;
 
-  /* sombras discretas */
-  --shadow-sm: 0 1px 2px rgb(29 28 36 / 0.05);
-  --shadow-md: 0 1px 2px rgb(29 28 36 / 0.04), 0 6px 18px rgb(29 28 36 / 0.06);
-  --shadow-lg: 0 8px 32px rgb(29 28 36 / 0.14);
+  /* sombras suaves, levemente azuladas */
+  --shadow-sm: 0 1px 2px rgb(27 36 64 / 0.06), 0 2px 8px rgb(27 36 64 / 0.04);
+  --shadow-md: 0 2px 4px rgb(27 36 64 / 0.05), 0 8px 22px rgb(27 36 64 / 0.08);
+  --shadow-lg: 0 10px 36px rgb(27 36 64 / 0.16);
+
+  /* brilho de balão (realce branco no alto dos botões coloridos) */
+  --gloss: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0) 55%);
 
   /* espaços e alvos de toque */
   --tap: 48px;
@@ -62,11 +90,11 @@
   --pad: 18px;
   --col: 560px;
   --col-wide: 760px;
-  --nav-h: 64px;
+  --nav-h: 66px;
 
   /* movimento */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 180ms;
 
-  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --focus: 0 0 0 2px #fff, 0 0 0 4px var(--primary);
 }

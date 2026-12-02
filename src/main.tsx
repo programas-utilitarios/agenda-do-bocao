@@ -4,9 +4,8 @@ import { registerSW } from 'virtual:pwa-register'
 
 // fontes hospedadas junto com o app (funcionam offline)
 import '@fontsource-variable/inter/wght.css'
-import '@fontsource/fraunces/latin-500.css'
-import '@fontsource/fraunces/latin-600.css'
-import '@fontsource/fraunces/latin-600-italic.css'
+import '@fontsource/fredoka/latin-500.css'
+import '@fontsource/fredoka/latin-600.css'
 
 import './styles/tokens.css'
 import './styles/app.css'
