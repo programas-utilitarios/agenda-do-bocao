@@ -213,8 +213,14 @@ export default function App() {
 
       <header className="top">
         <div className="brand">
-          <span className="brand__mark" aria-hidden="true" />
-          <span>Agenda do Bocão</span>
+          <img
+            className="brand__logo"
+            src={`${import.meta.env.BASE_URL}logo-bocao.png`}
+            alt="Bocão — Artes com Balões"
+            width="150"
+            height="150"
+          />
+          <span className="brand__name">Agenda</span>
         </div>
         {view === 'agenda' && (
           <div className="top__day">

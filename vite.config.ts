@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['balao.svg', 'apple-touch-icon-180x180.png', 'favicon.ico'],
+      includeAssets: ['logo-bocao.png', 'apple-touch-icon-180x180.png', 'favicon.ico'],
       manifest: {
         name: 'Agenda do Bocão',
         short_name: 'Bocão',
