@@ -21,7 +21,19 @@ npm run preview    # testa a versão final (com modo offline) em http://localhos
 npm run icons      # regera os ícones PNG a partir de public/balao.svg
 ```
 
-## Como publicar (grátis)
+## Endereço do app
+
+**https://nelsonformagionet-boop.github.io/agenda-do-bocao/**
+
+Para publicar uma nova versão (precisa estar logado com `gh auth login`):
+
+```bash
+npm run deploy     # gera dist/ e envia para a branch gh-pages
+```
+
+O celular recebe a atualização sozinho na próxima vez que o app for aberto com internet.
+
+## Outras formas de publicar (grátis)
 
 O app é só um site estático: publique a pasta `dist/` gerada por `npm run build`.
 
