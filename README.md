@@ -23,7 +23,7 @@ npm run icons      # regera os ícones PNG a partir de public/balao.svg
 
 ## Endereço do app
 
-**https://nelsonformagionet-boop.github.io/agenda-do-bocao/**
+**https://programas-utilitarios.github.io/agenda-do-bocao/**
 
 Para publicar uma nova versão (precisa estar logado com `gh auth login`):
 
