@@ -87,6 +87,12 @@ export const IconDownload = (p: P) => (
 export const IconUpload = (p: P) => (
   <svg {...base(p)}><path d="M12 15.5V4.5M7 9l5-5 5 5M5 20h14" /></svg>
 )
+export const IconBell = (p: P) => (
+  <svg {...base(p)}><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>
+)
+export const IconCalendarPlus = (p: P) => (
+  <svg {...base(p)}><rect x="3.5" y="5" width="17" height="15.5" rx="4" /><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5" /></svg>
+)
 export const IconChevronDown = (p: P) => (
   <svg {...base(p)}><path d="m6 9 6 6 6-6" /></svg>
 )

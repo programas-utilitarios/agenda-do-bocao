@@ -33,3 +33,26 @@ export function newId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID()
   return 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10)
 }
+
+const REMINDERS_KEY = 'agenda-do-bocao:lembretes-padrao'
+const DEFAULT_REMINDERS = [1440, 120] // 1 dia antes e 2 h antes
+
+/** Lembretes sugeridos para novos agendamentos (os últimos escolhidos). */
+export function loadDefaultReminders(): number[] {
+  try {
+    const raw = localStorage.getItem(REMINDERS_KEY)
+    if (raw === null) return DEFAULT_REMINDERS
+    const list = JSON.parse(raw)
+    return Array.isArray(list) ? list.filter((n) => Number.isFinite(n)) : DEFAULT_REMINDERS
+  } catch {
+    return DEFAULT_REMINDERS
+  }
+}
+
+export function saveDefaultReminders(list: number[]): void {
+  try {
+    localStorage.setItem(REMINDERS_KEY, JSON.stringify(list))
+  } catch {
+    /* sem espaço: segue com o padrão */
+  }
+}

@@ -1,5 +1,5 @@
 import type { Appointment, ArtType, Status } from './types'
-import { ART_TYPES, STATUSES } from './types'
+import { ART_TYPES, STATUSES, normalizeReminders } from './types'
 import { isValidDate, isValidTime } from './dates'
 import { PALETTE, DEFAULT_COLOR } from './palette'
 
@@ -42,6 +42,8 @@ export function sanitizeAppointment(raw: unknown): Appointment | null {
   if (phone) a.phone = phone
   if (notes) a.notes = notes
   if (artType) a.artType = artType
+  const reminders = normalizeReminders(r.reminders)
+  if (reminders.length) a.reminders = reminders
   return a
 }
 

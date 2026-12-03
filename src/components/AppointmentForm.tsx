@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState, type FormEvent } from 'react'
 import type { Appointment, Status } from '../lib/types'
-import { STATUSES, STATUS_LABEL } from '../lib/types'
+import { REMINDER_OPTIONS, STATUSES, STATUS_LABEL, normalizeReminders, reminderLabel } from '../lib/types'
 import { PALETTE } from '../lib/palette'
 import { MIN_PER_DAY, formatDuration, friendlyDay, minToTime, timeToMin } from '../lib/dates'
 import { endInfo, findConflicts } from '../lib/schedule'
@@ -37,6 +37,12 @@ export function AppointmentForm({ initial, today, all, clientNames, onSave, form
   const uid = useId()
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((p) => ({ ...p, [k]: v }))
+
+  const reminders = d.reminders ?? []
+  function toggleReminder(min: number) {
+    const next = reminders.includes(min) ? reminders.filter((m) => m !== min) : [...reminders, min]
+    set('reminders', normalizeReminders(next))
+  }
 
   const end = endInfo(d)
   const conflicts = useMemo(
@@ -244,6 +250,31 @@ export function AppointmentForm({ initial, today, all, clientNames, onSave, form
             </button>
           ))}
         </div>
+      </fieldset>
+
+      <fieldset className="field">
+        <legend className="label">Lembrar no celular</legend>
+        <div className="chips chips--remind" role="group" aria-label="Lembretes">
+          {REMINDER_OPTIONS.map((o) => {
+            const on = reminders.includes(o.min)
+            return (
+              <button
+                key={o.min}
+                type="button"
+                aria-pressed={on}
+                className={`chip${on ? ' is-on' : ''}`}
+                onClick={() => toggleReminder(o.min)}
+              >
+                {o.label}
+              </button>
+            )
+          })}
+        </div>
+        <span className="field__help field__help--plain">
+          {reminders.length === 0
+            ? 'Sem lembrete. Toque para escolher quando avisar (pode marcar mais de um).'
+            : `Avisa ${reminders.map((m) => reminderLabel(m).toLowerCase()).join(', ')}. Depois de salvar, toque em “Adicionar ao calendário”.`}
+        </span>
       </fieldset>
 
       <button

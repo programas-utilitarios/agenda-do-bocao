@@ -1,4 +1,5 @@
 import type { Appointment, ArtType, Status } from './types'
+import { reminderLabel } from './types'
 import { MIN_PER_DAY, TIME_ZONE, dayNumber, fromDayNumber, minToTime, nowInSaoPaulo, pad } from './dates'
 import { absRange } from './schedule'
 import { sanitizeAppointment } from './merge'
@@ -52,6 +53,37 @@ const ICS_STATUS: Record<Status, string> = {
   cancelado: 'CANCELLED',
 }
 
+/** Gatilho do alarme: minutos antes do início → "-P1D", "-PT2H", "-PT1H30M", "PT0M". */
+export function triggerFor(min: number): string {
+  if (min <= 0) return 'PT0M'
+  if (min % MIN_PER_DAY === 0) return `-P${min / MIN_PER_DAY}D`
+  const h = Math.floor(min / 60)
+  const m = min % 60
+  return `-PT${h ? `${h}H` : ''}${m ? `${m}M` : ''}`
+}
+
+/** Alarmes só para o que ainda vai acontecer (não em cancelados/concluídos). */
+function alarmLines(a: Appointment): string[] {
+  if (!a.reminders?.length || a.status === 'cancelado' || a.status === 'concluido') return []
+  const out: string[] = []
+  for (const min of a.reminders) {
+    const when = min === 0 ? 'agora' : reminderLabel(min).replace(' antes', '')
+    out.push(
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${escapeText(`${a.clientName} às ${a.startTime} (${when})`)}`,
+      `TRIGGER:${triggerFor(min)}`,
+      'END:VALARM',
+    )
+  }
+  return out
+}
+
+/** .ics com um único agendamento (para "Adicionar ao calendário do celular"). */
+export function toEventICS(a: Appointment): string {
+  return toICS([a])
+}
+
 export function toICS(list: Appointment[]): string {
   const lines: string[] = [
     'BEGIN:VCALENDAR',
@@ -96,6 +128,8 @@ export function toICS(list: Appointment[]): string {
     if (a.artType) lines.push(`X-BOCAO-ART:${a.artType}`)
     if (a.phone) lines.push(`X-BOCAO-PHONE:${escapeText(a.phone)}`)
     if (a.notes) lines.push(`X-BOCAO-NOTES:${escapeText(a.notes)}`)
+    if (a.reminders?.length) lines.push(`X-BOCAO-REMINDERS:${a.reminders.join('\\,')}`)
+    lines.push(...alarmLines(a))
     lines.push('END:VEVENT')
   }
   lines.push('END:VCALENDAR')
@@ -176,38 +210,54 @@ export function parseICS(text: string): Appointment[] {
   const lines = text.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').split(/\r?\n/)
   const out: Appointment[] = []
   let ev: Prop[] | null = null
-  let depth = 0 // ignora VALARM e outros blocos dentro do evento
+  let alarms: number[] = []
+  let depth = 0 // blocos dentro do evento (VALARM etc.)
+  let inAlarm = false
   for (const line of lines) {
     if (!line.trim()) continue
     const upper = line.toUpperCase()
     if (upper === 'BEGIN:VEVENT') {
       ev = []
+      alarms = []
       depth = 0
       continue
     }
     if (!ev) continue
     if (upper.startsWith('BEGIN:')) {
       depth++
+      if (depth === 1 && upper === 'BEGIN:VALARM') inAlarm = true
       continue
     }
     if (upper === 'END:VEVENT') {
-      const a = eventToAppointment(ev)
+      const a = eventToAppointment(ev, alarms)
       if (a) out.push(a)
       ev = null
       continue
     }
     if (upper.startsWith('END:')) {
       depth--
+      if (depth === 0) inAlarm = false
       continue
     }
-    if (depth > 0) continue
+    if (depth > 0) {
+      // lembretes: TRIGGER relativo ao início, antes ou na hora
+      if (inAlarm && depth === 1) {
+        const p = parseLine(line)
+        if (p?.name === 'TRIGGER' && p.params.VALUE !== 'DATE-TIME' && p.params.RELATED !== 'END') {
+          const v = p.value.trim()
+          const min = parseDuration(v)
+          if (min !== null && (v.startsWith('-') || min === 0)) alarms.push(min)
+        }
+      }
+      continue
+    }
     const p = parseLine(line)
     if (p) ev.push(p)
   }
   return out
 }
 
-function eventToAppointment(props: Prop[]): Appointment | null {
+function eventToAppointment(props: Prop[], alarms: number[] = []): Appointment | null {
   const get = (n: string) => props.find((p) => p.name === n)
   const text = (n: string) => {
     const p = get(n)
@@ -247,6 +297,8 @@ function eventToAppointment(props: Prop[]): Appointment | null {
     location: text('LOCATION'),
     phone: text('X-BOCAO-PHONE'),
     notes: text('X-BOCAO-NOTES') ?? (text('X-BOCAO-CLIENT') ? undefined : text('DESCRIPTION')),
+    // nossos lembretes, ou os alarmes do evento (inclusive vindos de outros apps)
+    reminders: text('X-BOCAO-REMINDERS')?.split(',') ?? alarms,
     createdAt: parseStamp(text('CREATED')),
     updatedAt: parseStamp(text('LAST-MODIFIED')) ?? parseStamp(text('DTSTAMP')),
   })

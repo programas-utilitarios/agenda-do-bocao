@@ -1493,3 +1493,58 @@ a {
 .empty__art {
   height: 100px;
 }
+
+/* ---------- lembretes ---------- */
+.remind {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.remind__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+.remind__title svg {
+  color: var(--accent);
+}
+.remind__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.remind__list li {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.remind .hint {
+  margin-top: 0;
+}
+.chips--grid .chip svg {
+  flex: none;
+}
+.field__help--plain::first-letter {
+  text-transform: none;
+}
+.toast__btn {
+  white-space: nowrap;
+}
+.chips--remind {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.chips--remind .chip {
+  justify-content: center;
+}

@@ -72,7 +72,7 @@ export function SettingsView(p: Props) {
             e.target.value = ''
           }}
         />
-        <p className="hint">Importar o mesmo arquivo de novo não duplica nada.</p>
+        <p className="hint">Leva os lembretes de cada agendamento. Importar o mesmo arquivo de novo não duplica nada.</p>
       </div>
 
       <h2 className="section-title">Exemplos</h2>

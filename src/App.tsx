@@ -3,7 +3,15 @@ import type { Appointment, Status } from './lib/types'
 import { STATUS_LABEL } from './lib/types'
 import { defaultStart, formatDDMM, friendlyDay, monthName, nowInSaoPaulo, weekdayName } from './lib/dates'
 import { entriesForDay, findConflicts, nextEntryId } from './lib/schedule'
-import { loadAppointments, newId, requestPersistentStorage, saveAppointments } from './lib/storage'
+import {
+  loadAppointments,
+  loadDefaultReminders,
+  newId,
+  requestPersistentStorage,
+  saveAppointments,
+  saveDefaultReminders,
+} from './lib/storage'
+import { addToPhoneCalendar } from './lib/phoneCalendar'
 import { DEFAULT_COLOR, nextColorAfter } from './lib/palette'
 import { mergeAppointments } from './lib/merge'
 import { parseBackupJSON, toBackupJSON } from './lib/backup'
@@ -82,6 +90,7 @@ export default function App() {
         durationMin: 60,
         status: 'pendente',
         balloonColor: last ? nextColorAfter(last.balloonColor) : DEFAULT_COLOR,
+        reminders: loadDefaultReminders(),
       },
     })
   }
@@ -107,7 +116,25 @@ export default function App() {
     setView('agenda')
     const where = saved.date === today ? 'hoje' : `${weekdayName(saved.date)}, ${formatDDMM(saved.date)}`
     const base = isNew ? `Agendado: ${saved.clientName}, ${where} às ${saved.startTime}.` : 'Alterações salvas.'
-    notify(conflicts.length ? `${base} Atenção: o horário encosta em ${conflicts[0].clientName}.` : base)
+    const msg = conflicts.length ? `${base} Atenção: o horário encosta em ${conflicts[0].clientName}.` : base
+    if (isNew) saveDefaultReminders(saved.reminders ?? [])
+    // com lembretes: um toque para mandar ao calendário do celular, que é quem avisa
+    if (saved.reminders?.length && saved.status !== 'cancelado' && saved.status !== 'concluido') {
+      notify(msg, () => void sendToCalendar(saved), isNew ? 'Lembrar no celular' : 'Atualizar lembrete')
+    } else {
+      notify(msg)
+    }
+  }
+
+  async function sendToCalendar(a: Appointment) {
+    try {
+      const r = await addToPhoneCalendar(a)
+      if (r === 'opened') notify('Toque em “Adicionar” para o iPhone avisar nos horários escolhidos.')
+      else if (r === 'shared') notify('Escolha o app de calendário para salvar o evento com os lembretes.')
+      else if (r === 'downloaded') notify('Arquivo do evento salvo: abra com o app de calendário.')
+    } catch {
+      notify('Não consegui abrir o calendário. Tente de novo pela tela do agendamento.')
+    }
   }
 
   function setStatus(a: Appointment, status: Status, withUndo = false) {
@@ -364,7 +391,14 @@ export default function App() {
           )
         }
       >
-        {detail && <AppointmentDetail appt={detail} today={today} onStatus={(a, s) => setStatus(a, s)} />}
+        {detail && (
+          <AppointmentDetail
+            appt={detail}
+            today={today}
+            onStatus={(a, s) => setStatus(a, s)}
+            onAddToCalendar={(a) => void sendToCalendar(a)}
+          />
+        )}
       </Sheet>
 
       <Sheet

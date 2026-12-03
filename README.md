@@ -57,6 +57,16 @@ O app usa caminhos relativos, então funciona tanto na raiz do domínio quanto e
 
 Depois de aberto uma vez, funciona offline.
 
+## Lembretes (notificações no celular)
+
+O app não tem servidor, então quem avisa é o **calendário do próprio celular** — funciona com a agenda fechada e sem internet.
+
+1. No agendamento, em **Lembrar no celular**, marque quando avisar (1 dia antes, 3 h, 2 h, 1 h, 30 min, na hora — pode marcar vários). O app lembra a última escolha.
+2. Depois de salvar, toque em **Lembrar no celular** (no aviso que aparece) ou em **Adicionar ao calendário** na tela do agendamento.
+   - **iPhone:** abre o Calendário → **Adicionar**. Os avisos escolhidos vão junto.
+   - **Android:** escolha o app de calendário (ex.: Agenda Samsung), que importa o evento com os avisos. O **Google Agenda** não aceita avisos vindos de fora: pelo botão *Usar o Google Agenda* o evento entra com os avisos padrão dele (*Configurações → Notificações*).
+3. Se mudar o horário, adicione de novo.
+
 ## Backup (importante!)
 
 Os agendamentos ficam guardados no navegador do celular. Na aba **Backup**:

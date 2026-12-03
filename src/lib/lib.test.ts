@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import type { Appointment } from './types'
 import { addDays, monthGrid, nowInSaoPaulo, startOfWeek, weekday } from './dates'
 import { endInfo, entriesForDay, findConflicts, nextEntryId, overlaps, searchByName } from './schedule'
-import { parseICS, toICS } from './ics'
+import { parseICS, toICS, triggerFor } from './ics'
+import { normalizeReminders } from './types'
+import { detectPlatform, googleCalendarUrl } from './phoneCalendar'
 import { mergeAppointments } from './merge'
 import { parseBackupJSON, toBackupJSON } from './backup'
 
@@ -221,5 +223,61 @@ describe('importação sem duplicar', () => {
     const { appointments, invalid } = parseBackupJSON(JSON.stringify([{ id: 'x' }, base]))
     expect(appointments).toHaveLength(1)
     expect(invalid).toBe(1)
+  })
+})
+
+describe('lembretes', () => {
+  it('normaliza: sem repetir, sem inválidos, do mais cedo para o mais tarde', () => {
+    expect(normalizeReminders([120, '1440', 120, -5, 'x', 0, 99999])).toEqual([1440, 120, 0])
+    expect(normalizeReminders(undefined)).toEqual([])
+  })
+  it('gatilho do alarme no formato do calendário', () => {
+    expect(triggerFor(1440)).toBe('-P1D')
+    expect(triggerFor(120)).toBe('-PT2H')
+    expect(triggerFor(90)).toBe('-PT1H30M')
+    expect(triggerFor(30)).toBe('-PT30M')
+    expect(triggerFor(0)).toBe('PT0M')
+  })
+  it('.ics leva um alarme por lembrete e volta igual na importação', () => {
+    const a = appt({ id: 'lemb', clientName: 'Festa', reminders: [1440, 120], status: 'confirmado' })
+    const ics = toICS([a])
+    expect(ics.match(/BEGIN:VALARM/g)).toHaveLength(2)
+    expect(ics).toContain('TRIGGER:-P1D')
+    expect(ics).toContain('TRIGGER:-PT2H')
+    expect(parseICS(ics)[0].reminders).toEqual([1440, 120])
+  })
+  it('cancelado ou concluído não gera alarme', () => {
+    expect(toICS([appt({ reminders: [60], status: 'cancelado' })])).not.toContain('VALARM')
+    expect(toICS([appt({ reminders: [60], status: 'concluido' })])).not.toContain('VALARM')
+  })
+  it('lê alarmes de eventos de outros apps', () => {
+    const ext = [
+      'BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'UID:x1@outro', 'DTSTART:20261210T130000Z', 'DURATION:PT1H', 'SUMMARY:Teste',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT15M', 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER;VALUE=DATE-TIME:20261210T120000Z', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR',
+    ].join('\n')
+    expect(parseICS(ext)[0].reminders).toEqual([15])
+  })
+  it('backup JSON guarda os lembretes', () => {
+    const { appointments } = parseBackupJSON(toBackupJSON([appt({ id: 'b', reminders: [0, 60] })]))
+    expect(appointments[0].reminders).toEqual([60, 0])
+  })
+})
+
+describe('calendário do celular', () => {
+  it('link do Google Agenda com horário local e fuso de São Paulo', () => {
+    const url = new URL(googleCalendarUrl(appt({ clientName: 'Ana', date: '2026-12-05', startTime: '23:30', durationMin: 90, location: 'Salão' })))
+    expect(url.searchParams.get('action')).toBe('TEMPLATE')
+    expect(url.searchParams.get('text')).toBe('Ana')
+    expect(url.searchParams.get('dates')).toBe('20261205T233000/20261206T010000')
+    expect(url.searchParams.get('ctz')).toBe('America/Sao_Paulo')
+    expect(url.searchParams.get('location')).toBe('Salão')
+  })
+  it('reconhece iPhone, Android e computador', () => {
+    expect(detectPlatform('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', 5)).toBe('ios')
+    expect(detectPlatform('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)).toBe('ios') // iPad
+    expect(detectPlatform('Mozilla/5.0 (Linux; Android 14; SM-A546E)', 5)).toBe('android')
+    expect(detectPlatform('Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 0)).toBe('other')
   })
 })
