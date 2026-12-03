@@ -127,7 +127,7 @@ export function AppointmentDetail({ appt, today, onStatus, onAddToCalendar }: Pr
             )}
             <p className="hint">
               {platform === 'ios'
-                ? 'O iPhone avisa nos horários escolhidos, mesmo com a agenda fechada.'
+                ? 'No menu que abrir, escolha “Calendário”. Se não aparecer, toque em “Salvar em Arquivos”, abra o app Arquivos e toque no arquivo → Adicionar. O iPhone avisa nos horários escolhidos, mesmo com a agenda fechada.'
                 : platform === 'android'
                   ? 'O primeiro botão manda o evento com os lembretes para o app de calendário (ex.: Agenda Samsung). No Google Agenda, o aviso segue o padrão dele (Configurações → Notificações).'
                   : 'Salva o evento com os lembretes para abrir no calendário.'}{' '}

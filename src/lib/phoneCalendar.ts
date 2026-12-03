@@ -36,26 +36,17 @@ export function googleCalendarUrl(a: Appointment): string {
   return `https://calendar.google.com/calendar/render?${q.toString()}`
 }
 
-export type CalendarResult = 'opened' | SaveResult
+export type CalendarResult = SaveResult
 
 /**
- * Manda o agendamento (com os lembretes como alarmes) para o calendário do aparelho.
- * - iPhone: abre o arquivo .ics, e o próprio iPhone oferece "Adicionar ao Calendário".
- * - Android/computador: entrega o arquivo .ics (menu de compartilhar no celular,
- *   download no computador) para abrir no app de calendário.
+ * Manda o agendamento (com os lembretes como alarmes) para o calendário do aparelho,
+ * SEM sair do app: no celular abre o menu de compartilhar com o arquivo .ics
+ * (escolher o calendário, ou salvar em Arquivos e tocar no arquivo);
+ * no computador baixa o arquivo.
+ * (Antes, no iPhone, abria um link "data:" que tirava o app da tela e podia travá-lo.)
  */
-export async function addToPhoneCalendar(a: Appointment, platform = detectPlatform()): Promise<CalendarResult> {
+export async function addToPhoneCalendar(a: Appointment): Promise<CalendarResult> {
   const ics = toEventICS(a)
   const name = `bocao-${a.date}-${a.startTime.replace(':', 'h')}.ics`
-  if (platform === 'ios') {
-    const link = document.createElement('a')
-    link.href = `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`
-    link.target = '_blank'
-    link.rel = 'noopener'
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    return 'opened'
-  }
   return saveFile(name, ics, 'text/calendar')
 }
