@@ -129,7 +129,8 @@ export default function App() {
   async function sendToCalendar(a: Appointment) {
     try {
       const r = await addToPhoneCalendar(a)
-      if (r === 'shared') notify('Escolha o Calendário (ou salve em Arquivos e toque no arquivo) para guardar o evento com os lembretes.')
+      if (r === 'opened') notify('Toque em “Adicionar ao Calendário” e depois em “OK” para voltar à agenda.')
+      else if (r === 'shared') notify('Escolha o Calendário (ou salve em Arquivos e toque no arquivo) para guardar o evento com os lembretes.')
       else if (r === 'downloaded') notify('Arquivo do evento salvo: abra com o app de calendário.')
     } catch {
       notify('Não consegui abrir o calendário. Tente de novo pela tela do agendamento.')

@@ -1,6 +1,6 @@
 import type { Appointment, Status } from '../lib/types'
 import { STATUSES, STATUS_LABEL, reminderLabel } from '../lib/types'
-import { detectPlatform, googleCalendarUrl } from '../lib/phoneCalendar'
+import { EVENT_SERVICE_URL, detectPlatform, googleCalendarUrl } from '../lib/phoneCalendar'
 import { endInfo } from '../lib/schedule'
 import { formatDuration, friendlyDay } from '../lib/dates'
 import { getColor } from '../lib/palette'
@@ -127,7 +127,9 @@ export function AppointmentDetail({ appt, today, onStatus, onAddToCalendar }: Pr
             )}
             <p className="hint">
               {platform === 'ios'
-                ? 'No menu que abrir, escolha “Calendário”. Se não aparecer, toque em “Salvar em Arquivos”, abra o app Arquivos e toque no arquivo → Adicionar. O iPhone avisa nos horários escolhidos, mesmo com a agenda fechada.'
+                ? EVENT_SERVICE_URL
+                  ? 'Abre direto a tela do Calendário: toque em “Adicionar ao Calendário” e depois em “OK”. O iPhone avisa nos horários escolhidos, mesmo com a agenda fechada.'
+                  : 'No menu que abrir, escolha “Calendário”. Se não aparecer, toque em “Salvar em Arquivos”, abra o app Arquivos e toque no arquivo → Adicionar. O iPhone avisa nos horários escolhidos, mesmo com a agenda fechada.'
                 : platform === 'android'
                   ? 'O primeiro botão manda o evento com os lembretes para o app de calendário (ex.: Agenda Samsung). No Google Agenda, o aviso segue o padrão dele (Configurações → Notificações).'
                   : 'Salva o evento com os lembretes para abrir no calendário.'}{' '}
