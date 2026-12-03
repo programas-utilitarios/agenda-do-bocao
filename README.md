@@ -63,7 +63,11 @@ O app não tem servidor, então quem avisa é o **calendário do próprio celula
 
 1. No agendamento, em **Lembrar no celular**, marque quando avisar (1 dia antes, 3 h, 2 h, 1 h, 30 min, na hora — pode marcar vários). O app lembra a última escolha.
 2. Depois de salvar, toque em **Lembrar no celular** (no aviso que aparece) ou em **Adicionar ao calendário** na tela do agendamento.
-   - **iPhone:** abre o Calendário → **Adicionar**. Os avisos escolhidos vão junto.
+   - **iPhone:** abre direto a tela **Adicionar ao Calendário** (com os avisos escolhidos) → **OK** volta para a agenda.
+     Isso usa um pequeno serviço grátis no Cloudflare (pasta `worker/`), porque o iPhone só oferece
+     "Adicionar ao Calendário" para eventos vindos de um endereço da internet. O serviço só devolve o
+     evento montado pelo app; não guarda nada. Endereço configurado em `.env.production`.
+     Para republicar o serviço: `npx wrangler login` e depois `npm run worker:deploy`.
    - **Android:** escolha o app de calendário (ex.: Agenda Samsung), que importa o evento com os avisos. O **Google Agenda** não aceita avisos vindos de fora: pelo botão *Usar o Google Agenda* o evento entra com os avisos padrão dele (*Configurações → Notificações*).
 3. Se mudar o horário, adicione de novo.
 
