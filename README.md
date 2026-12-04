@@ -34,11 +34,12 @@ npm run deploy     # gera dist/ e envia para o Cloudflare Pages
 
 O celular recebe a atualização sozinho na próxima vez que o app for aberto com internet.
 
-**Endereço antigo:** https://programas-utilitarios.github.io/agenda-do-bocao/ (GitHub Pages) continua no ar
-só para quem ainda precisa passar os dados para o endereço novo. Os agendamentos ficam guardados no
-celular e presos ao endereço do site, então no endereço novo o app começa vazio: no app antigo faça
-**Backup**, abra o endereço novo, toque em **Restaurar backup** e reinstale o app na tela inicial.
-Para atualizar o endereço antigo: `npm run deploy:github`.
+**Endereço antigo:** https://programas-utilitarios.github.io/agenda-do-bocao/ (GitHub Pages) não tem mais o app.
+Mostra só um aviso com o link novo (pasta `aviso-endereco-antigo/`). Os agendamentos ficam guardados no
+celular, presos ao endereço do site. Se um aparelho ainda tiver agendamentos do endereço antigo, o aviso
+mostra um botão **Salvar backup**. Depois é só tocar em **Restaurar backup** na agenda nova. O `sw.js` do
+aviso desliga o modo offline do app antigo instalado, sem apagar os agendamentos do aparelho.
+Para republicar o aviso: `npm run aviso:deploy`.
 
 ## Outras formas de publicar (grátis)
 

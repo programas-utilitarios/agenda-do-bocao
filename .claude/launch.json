@@ -12,6 +12,12 @@
       "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
       "runtimeArgs": ["node_modules/vite/bin/vite.js", "preview", "--port", "4173", "--strictPort"],
       "port": 4173
+    },
+    {
+      "name": "aviso-endereco-antigo",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["node_modules/vite/bin/vite.js", "aviso-endereco-antigo", "--port", "4180", "--strictPort"],
+      "port": 4180
     }
   ]
 }

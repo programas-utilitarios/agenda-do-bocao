@@ -11,7 +11,7 @@
     "test": "vitest run",
     "icons": "pwa-assets-generator",
     "deploy": "npm run build && node scripts/wrangler-bocao.mjs pages deploy dist --project-name bocao-artes-com-baloes --branch main --commit-dirty=true",
-    "deploy:github": "npm run build && gh-pages -d dist --nojekyll",
+    "aviso:deploy": "gh-pages -d aviso-endereco-antigo --nojekyll",
     "worker:deploy": "node scripts/wrangler-bocao.mjs deploy --config worker/wrangler.toml"
   },
   "dependencies": {
