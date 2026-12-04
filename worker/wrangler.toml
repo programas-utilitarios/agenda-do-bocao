@@ -1,5 +1,5 @@
 # Serviço de eventos da Agenda do Bocão (Cloudflare Workers, plano grátis).
-# Publicar: na pasta do projeto, `npm run worker:deploy` (precisa de `npx wrangler login` antes).
+# Publicar: na pasta do projeto, `npm run worker:deploy` (precisa de `npx wrangler login` na conta do Bocão antes).
 name = "agenda-bocao-evento"
 main = "index.js"
 compatibility_date = "2026-11-01"

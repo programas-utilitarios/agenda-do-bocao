@@ -23,15 +23,22 @@ npm run icons      # regera os ícones PNG a partir de public/icone-bocao.png (l
 
 ## Endereço do app
 
-**https://programas-utilitarios.github.io/agenda-do-bocao/**
+**https://bocao-artes-com-baloes.pages.dev/**
 
-Para publicar uma nova versão (precisa estar logado com `gh auth login`):
+Fica no Cloudflare Pages, na conta Cloudflare do Bocão (projeto `bocao-artes-com-baloes`).
+Para publicar uma nova versão (precisa de `npx wrangler login` uma vez, entrando na conta do Bocão):
 
 ```bash
-npm run deploy     # gera dist/ e envia para a branch gh-pages
+npm run deploy     # gera dist/ e envia para o Cloudflare Pages
 ```
 
 O celular recebe a atualização sozinho na próxima vez que o app for aberto com internet.
+
+**Endereço antigo:** https://programas-utilitarios.github.io/agenda-do-bocao/ (GitHub Pages) continua no ar
+só para quem ainda precisa passar os dados para o endereço novo. Os agendamentos ficam guardados no
+celular e presos ao endereço do site, então no endereço novo o app começa vazio: no app antigo faça
+**Backup**, abra o endereço novo, toque em **Restaurar backup** e reinstale o app na tela inicial.
+Para atualizar o endereço antigo: `npm run deploy:github`.
 
 ## Outras formas de publicar (grátis)
 
@@ -67,7 +74,7 @@ O app não tem servidor, então quem avisa é o **calendário do próprio celula
      Isso usa um pequeno serviço grátis no Cloudflare (pasta `worker/`), porque o iPhone só oferece
      "Adicionar ao Calendário" para eventos vindos de um endereço da internet. O serviço só devolve o
      evento montado pelo app; não guarda nada. Endereço configurado em `.env.production`.
-     Para republicar o serviço: `npx wrangler login` e depois `npm run worker:deploy`.
+     Para republicar o serviço: `npx wrangler login` (conta do Bocão) e depois `npm run worker:deploy`.
    - **Android:** escolha o app de calendário (ex.: Agenda Samsung), que importa o evento com os avisos. O **Google Agenda** não aceita avisos vindos de fora: pelo botão *Usar o Google Agenda* o evento entra com os avisos padrão dele (*Configurações → Notificações*).
 3. Se mudar o horário, adicione de novo.
 
